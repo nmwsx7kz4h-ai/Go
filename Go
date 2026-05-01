@@ -1,0 +1,37 @@
+tradingview-railway-bot
+{
+  "name": "tv-bot",
+  "version": "1.0.0",
+  "main": "index.js",
+  "dependencies": {
+    "express": "^4.18.2",
+    "axios": "^1.6.0"
+  }
+}
+const express = require("express");
+const axios = require("axios");
+
+const app = express();
+app.use(express.json());
+
+// RECEIVES SIGNAL FROM TRADINGVIEW
+app.post("/webhook", async (req, res) => {
+    const data = req.body;
+
+    console.log("Signal:", data);
+
+    // FORWARD TO MT5 VPS (you connect later)
+    try {
+        await axios.post("http://YOUR_VPS_IP:5000/trade", data);
+        res.send("OK");
+    } catch (err) {
+        console.log(err.message);
+        res.status(500).send("ERROR");
+    }
+});
+
+app.get("/", (req, res) => {
+    res.send("TradingView bot running");
+});
+
+app.listen(3000, () => console.log("Running on port 3000"));
