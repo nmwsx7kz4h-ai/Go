@@ -1,13 +1,3 @@
-tradingview-railway-bot
-{
-  "name": "tv-bot",
-  "version": "1.0.0",
-  "main": "index.js",
-  "dependencies": {
-    "express": "^4.18.2",
-    "axios": "^1.6.0"
-  }
-}
 const express = require("express");
 const axios = require("axios");
 
@@ -34,4 +24,5 @@ app.get("/", (req, res) => {
     res.send("TradingView bot running");
 });
 
-app.listen(3000, () => console.log("Running on port 3000"));
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, "0.0.0.0", () => console.log(`Running on port ${PORT}`));
